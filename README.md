@@ -34,7 +34,7 @@ This repository provides [docker-compose](./docker-compose.yml) files to setup t
     "acmsConfigPath": "acmsConfig"
   }
   ```
-- **Upgrade note:** acms-api v4 rejects whole-tree saves (HTTP 409) from older acms-ui versions. Upgrade acms-api (v4) and acms-ui (v2.23.0 or newer) together.
+- **Upgrade note:** acms-api v4 rejects whole-tree saves (HTTP 409) that name a branch instead of a commit hash, which acms-ui before v2.23.0 does. Upgrade acms-api (v4) and acms-ui (v2.23.0 or newer) together.
 
 ## Start Services
 
