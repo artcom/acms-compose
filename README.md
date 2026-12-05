@@ -93,7 +93,8 @@ docker compose --env-file .env.https.example -f docker-compose.yml -f docker-com
 - the ACMS UI reads the `Git-Commit-Hash` response header of acms-api; behind the gateway (same origin) nothing is needed
 - if the UI is served from another origin, expose the header in exactly one place:
   - either set `SET_CORS_HEADERS=true` in the `acms-api` environment
-  - or uncomment the `CORS` section in `gateway/nginx.conf`
+  - or uncomment the `CORS` section in `gateway/nginx.conf` (HTTP gateway only)
+- behind the HTTPS gateway, including basic auth, the `CORS` section in `nginx.conf` has no effect, because its server block sets its own `add_header` and nginx does not inherit http-level `add_header` into it; use `SET_CORS_HEADERS=true` there
 - never use both, this sends duplicate `Access-Control-*` headers
 
 ## Edit Content
