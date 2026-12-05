@@ -20,7 +20,7 @@ services:
     restart: unless-stopped
 
   acms-config:
-    image: artcom/acms-config:v1.10
+    image: artcom/acms-config:v2.4
     volumes:
       - type: volume
         source: config

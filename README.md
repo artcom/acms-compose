@@ -35,6 +35,15 @@ This repository provides [docker-compose](./docker-compose.yml) files to setup t
   }
   ```
 - **Upgrade note:** acms-api v4 rejects whole-tree saves (HTTP 409) that name a branch instead of a commit hash, which acms-ui before v2.23.0 does. Upgrade acms-api (v4) and acms-ui (v2.23.0 or newer) together.
+- **Upgrade note (acms-config v2, default branch `main`):** the content repository's default branch is now `main` instead of `master`, as in acms-ui v2.23.0 and newer. A new install starts on `main`. An existing install keeps its data in the `config` volume, and the new `acms-config` image renames the branch `master` to `main` when it starts. Before you upgrade:
+  - make sure the content repository has only one branch, because the image renames the first branch in alphabetical order
+  - change every client that reads from acms-api with the branch name `master` to `main`; acms-api requests without `updateBranch` still default to `master` and fail on a repository that only has `main`
+  - update existing local clones of the config repository, otherwise `git pull` fails and `git push` creates a new `master` branch on the server:
+    ```bash
+    git fetch origin
+    git branch -m master main
+    git branch -u origin/main main
+    ```
 
 ## Start Services
 
