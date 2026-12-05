@@ -22,9 +22,9 @@ This repository provides [docker-compose](./docker-compose.yml) files to setup t
 
 - download the UI static files inside the `acms-compose` folder
   ```bash
-  wget https://github.com/artcom/acms-ui/releases/download/v2.17.8/acms-ui-v2.17.8.tar.gz
+  wget https://github.com/artcom/acms-ui/releases/download/v2.23.0/acms-ui-v2.23.0.tar.gz
   mkdir ui
-  tar -xvzf acms-ui-v2.17.8.tar.gz -C ui
+  tar -xvzf acms-ui-v2.23.0.tar.gz -C ui
   ```
 - edit the `ui/config.json` file
   ```json
@@ -34,6 +34,7 @@ This repository provides [docker-compose](./docker-compose.yml) files to setup t
     "acmsConfigPath": "acmsConfig"
   }
   ```
+- **Upgrade note:** acms-api v4 rejects whole-tree saves (HTTP 409) from older acms-ui versions. Upgrade acms-api (v4) and acms-ui (v2.23.0 or newer) together.
 
 ## Start Services
 
@@ -89,7 +90,11 @@ docker compose --env-file .env.https.example -f docker-compose.yml -f docker-com
 
 ## CORS
 
-- to support cross origin requests uncomment the `CORS` section in `gateway/nginx.conf`
+- the ACMS UI reads the `Git-Commit-Hash` response header of acms-api; behind the gateway (same origin) nothing is needed
+- if the UI is served from another origin, expose the header in exactly one place:
+  - either set `SET_CORS_HEADERS=true` in the `acms-api` environment
+  - or uncomment the `CORS` section in `gateway/nginx.conf`
+- never use both, this sends duplicate `Access-Control-*` headers
 
 ## Edit Content
 
