@@ -2,7 +2,7 @@ name: acms
 
 services:
   acms-api:
-    image: artcom/acms-api:v4.0
+    image: artcom/acms-api:v4.1
     environment:
       - REPO_URI=http://acms-config/
       - PORT=80

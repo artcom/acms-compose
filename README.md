@@ -22,9 +22,9 @@ This repository provides [docker-compose](./docker-compose.yml) files to setup t
 
 - download the UI static files inside the `acms-compose` folder
   ```bash
-  wget https://github.com/artcom/acms-ui/releases/download/v2.23.0/acms-ui-v2.23.0.tar.gz
+  wget https://github.com/artcom/acms-ui/releases/download/v2.23.1/acms-ui-v2.23.1.tar.gz
   mkdir ui
-  tar -xvzf acms-ui-v2.23.0.tar.gz -C ui
+  tar -xvzf acms-ui-v2.23.1.tar.gz -C ui
   ```
 - edit the `ui/config.json` file
   ```json
@@ -35,6 +35,7 @@ This repository provides [docker-compose](./docker-compose.yml) files to setup t
   }
   ```
 - **Upgrade note:** acms-api v4 rejects whole-tree saves (HTTP 409) that name a branch instead of a commit hash, which acms-ui before v2.23.0 does. Upgrade acms-api (v4) and acms-ui (v2.23.0 or newer) together.
+- **Upgrade note (acms-api v4.1, acms-ui v2.23.1):** acms-api v4.1 answers a real merge conflict with HTTP 409 (was 500), an unknown branch or commit with 404, and an unknown `updateBranch` with 400. Clients that treat 500 as a conflict or an unknown ref must handle these codes. acms-ui v2.23.1 handles the 409; acms-ui v2.23.0 shows only a generic error on a real conflict. Upgrade both together.
 - **Upgrade note (acms-config v2, default branch `main`):** the content repository's default branch is now `main` instead of `master`, as in acms-ui v2.23.0 and newer. A new install starts on `main`. An existing install keeps its data in the `config` volume, and the new `acms-config` image renames the branch `master` to `main` when it starts. Before you upgrade:
   - make sure the content repository has only one branch, because the image renames the first branch in alphabetical order
   - change every client that reads from acms-api with the branch name `master` to `main`; acms-api requests without `updateBranch` still default to `master` and fail on a repository that only has `main`
