@@ -22,9 +22,9 @@ This repository provides [docker-compose](./docker-compose.yml) files to setup t
 
 - download the UI static files inside the `acms-compose` folder
   ```bash
-  wget https://github.com/artcom/acms-ui/releases/download/v2.23.1/acms-ui-v2.23.1.tar.gz
+  wget https://github.com/artcom/acms-ui/releases/download/v2.23.2/acms-ui-v2.23.2.tar.gz
   mkdir ui
-  tar -xvzf acms-ui-v2.23.1.tar.gz -C ui
+  tar -xvzf acms-ui-v2.23.2.tar.gz -C ui
   ```
 - edit the `ui/config.json` file
   ```json
